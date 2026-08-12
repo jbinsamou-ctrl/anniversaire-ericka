@@ -1,0 +1,1053 @@
+/* =========================================================
+   ERICKA — ANNIVERSAIRE MAGIQUE
+   ========================================================= */
+
+:root {
+  --gold: #ffd700;
+  --gold-soft: #ffeaa0;
+  --pink: #ff2a8d;
+  --pink-light: #ff79bd;
+  --purple: #9b4dff;
+  --dark: #09000f;
+  --dark-card: rgba(24, 5, 35, 0.82);
+  --white: #ffffff;
+}
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  padding: 30px 15px;
+  position: relative;
+  overflow-x: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255, 42, 141, 0.20), transparent 35%),
+    radial-gradient(circle at 10% 30%, rgba(111, 0, 255, 0.18), transparent 35%),
+    radial-gradient(circle at 90% 70%, rgba(255, 0, 128, 0.15), transparent 35%),
+    #09000f;
+
+  background-attachment: fixed;
+}
+
+/* =========================================================
+   PETITES ÉTOILES D'ARRIÈRE-PLAN
+   ========================================================= */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  opacity: 0.7;
+
+  background-image:
+    radial-gradient(circle, white 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,215,0,.8) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,42,141,.8) 1px, transparent 1px);
+
+  background-size:
+    130px 130px,
+    190px 190px,
+    240px 240px;
+
+  background-position:
+    10px 20px,
+    70px 90px,
+    120px 30px;
+
+  animation: starsMove 20s linear infinite;
+}
+
+body::after {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 40%, rgba(0,0,0,.55));
+}
+
+/* =========================================================
+   CARTE PRINCIPALE
+   ========================================================= */
+
+.card-container {
+  position: relative;
+  z-index: 10;
+
+  width: min(900px, 100%);
+
+  margin: 20px auto;
+
+  padding: 40px 25px 45px;
+
+  text-align: center;
+
+  border: 1px solid rgba(255, 42, 141, 0.25);
+  border-radius: 28px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.04),
+      rgba(255,42,141,.025)
+    ),
+    rgba(10, 1, 17, 0.65);
+
+  box-shadow:
+    0 0 30px rgba(255, 42, 141, 0.12),
+    0 0 100px rgba(132, 0, 255, 0.10),
+    inset 0 0 40px rgba(255,255,255,.015);
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+/* Petit halo autour de la carte */
+
+.card-container::before {
+  content: "";
+
+  position: absolute;
+  inset: -2px;
+
+  z-index: -1;
+
+  border-radius: 30px;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 42, 141, .35),
+    transparent,
+    rgba(255, 215, 0, .25),
+    transparent
+  );
+
+  filter: blur(12px);
+
+  opacity: .45;
+
+  animation: cardGlow 5s ease-in-out infinite;
+}
+
+/* =========================================================
+   TITRE
+   ========================================================= */
+
+.header-title {
+  margin-bottom: 12px;
+
+  color: var(--gold);
+
+  font-family: "Times New Roman", serif;
+
+  font-size: clamp(1.4rem, 4vw, 2.3rem);
+
+  letter-spacing: 3px;
+
+  text-shadow:
+    0 0 8px rgba(255,215,0,.7),
+    0 0 20px rgba(255,215,0,.35);
+
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+/* =========================================================
+   ÉTOILE / COURONNE
+   ========================================================= */
+
+.crown {
+  display: inline-block;
+
+  margin-bottom: 4px;
+
+  color: var(--gold);
+
+  font-size: 2.5rem;
+  line-height: 1;
+
+  filter:
+    drop-shadow(0 0 8px rgba(255,215,0,.8))
+    drop-shadow(0 0 20px rgba(255,42,141,.4));
+
+  animation:
+    sparkle 2s ease-in-out infinite,
+    float 4s ease-in-out infinite;
+}
+
+/* =========================================================
+   NOM ERICKA
+   ========================================================= */
+
+.main-name {
+  margin-bottom: 30px;
+
+  color: white;
+
+  font-family:
+    "Brush Script MT",
+    "Segoe Script",
+    "Dancing Script",
+    cursive;
+
+  font-size: clamp(4rem, 13vw, 7rem);
+
+  line-height: 1.05;
+
+  letter-spacing: 2px;
+
+  text-shadow:
+    0 0 5px white,
+    0 0 15px white,
+    0 0 30px var(--pink),
+    0 0 60px var(--pink),
+    0 0 100px rgba(255,42,141,.6);
+
+  animation:
+    nameGlow 3s ease-in-out infinite,
+    floatName 5s ease-in-out infinite;
+}
+
+/* =========================================================
+   MESSAGES AUTOUR
+   ========================================================= */
+
+.side-messages-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 18px;
+
+  margin: 0 auto 30px;
+
+  max-width: 650px;
+}
+
+.side-message {
+  position: relative;
+
+  padding: 10px 8px;
+
+  color: rgba(255,255,255,.9);
+
+  font-size: .9rem;
+
+  font-style: italic;
+
+  line-height: 1.5;
+
+  text-shadow:
+    0 0 8px rgba(255,42,141,.6);
+
+  animation: messageFloat 5s ease-in-out infinite;
+}
+
+.side-message:nth-child(2) {
+  animation-delay: -1.5s;
+}
+
+.side-message:nth-child(3) {
+  animation-delay: -3s;
+}
+
+.side-message:nth-child(4) {
+  animation-delay: -4s;
+}
+
+.side-message::after {
+  content: " ♡";
+
+  margin-left: 3px;
+
+  color: var(--gold);
+
+  font-size: 1rem;
+
+  text-shadow:
+    0 0 8px var(--gold);
+}
+
+/* =========================================================
+   LETTRE
+   ========================================================= */
+
+.letter-box {
+  width: 100%;
+  max-width: 700px;
+
+  margin: 0 auto 35px;
+
+  padding: 32px 30px;
+
+  border: 1px solid rgba(255,42,141,.30);
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,42,141,.06),
+      rgba(116,0,255,.05)
+    ),
+    var(--dark-card);
+
+  box-shadow:
+    0 0 25px rgba(255,42,141,.12),
+    inset 0 0 30px rgba(255,255,255,.015);
+
+  backdrop-filter: blur(10px);
+
+  text-align: center;
+}
+
+/* Texte */
+
+.letter-box p {
+  margin-bottom: 20px;
+
+  color: #fceeff;
+
+  font-size: clamp(.98rem, 2vw, 1.08rem);
+
+  line-height: 1.85;
+
+  letter-spacing: .1px;
+
+  text-shadow:
+    0 0 5px rgba(255,255,255,.08);
+}
+
+.letter-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Strong */
+
+.letter-box strong {
+  color: white;
+
+  text-shadow:
+    0 0 8px var(--pink),
+    0 0 18px rgba(255,42,141,.5);
+}
+
+/* =========================================================
+   SÉPARATEUR COEUR
+   ========================================================= */
+
+.heart-divider {
+  position: relative;
+
+  margin: 25px 0;
+
+  color: var(--pink);
+
+  font-size: 1rem;
+
+  text-shadow:
+    0 0 5px var(--pink),
+    0 0 15px var(--pink);
+
+  animation: heartbeat 2s infinite;
+}
+
+.heart-divider::before,
+.heart-divider::after {
+  content: "";
+
+  display: inline-block;
+
+  width: 70px;
+  height: 1px;
+
+  margin: 0 12px;
+
+  vertical-align: middle;
+
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      rgba(255,42,141,.6)
+    );
+}
+
+.heart-divider::after {
+  background:
+    linear-gradient(
+      to left,
+      transparent,
+      rgba(255,42,141,.6)
+    );
+}
+
+/* =========================================================
+   BOUTON
+   ========================================================= */
+
+.cta-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  max-width: 100%;
+
+  padding: 16px 30px;
+
+  border: 1px solid rgba(255,255,255,.15);
+
+  border-radius: 50px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #d4145a,
+      #ff2a8d,
+      #fbb03b
+    );
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+  font-size: clamp(.9rem, 2.5vw, 1.1rem);
+
+  font-weight: bold;
+
+  line-height: 1.3;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 0 20px rgba(212,20,90,.5),
+    0 0 45px rgba(255,42,141,.15);
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px) scale(1.03);
+
+  box-shadow:
+    0 0 30px rgba(255,42,141,.8),
+    0 0 70px rgba(255,42,141,.25);
+}
+
+.cta-button:active {
+  transform: scale(.97);
+}
+
+/* =========================================================
+   ÉCRAN MAGIQUE
+   ========================================================= */
+
+#dreamShow {
+  display: none;
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(85,0,70,.45),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      #18001f,
+      #030005 75%
+    );
+
+  opacity: 0;
+
+  transition: opacity 1.2s ease;
+}
+
+#dreamShow.active {
+  display: block;
+
+  opacity: 1;
+}
+
+/* =========================================================
+   CANVAS
+   ========================================================= */
+
+canvas {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   CONTENU CENTRAL
+   ========================================================= */
+
+.dream-center-content {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1010;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 30px;
+
+  text-align: center;
+
+  overflow-y: auto;
+}
+
+/* =========================================================
+   GRAND COEUR
+   ========================================================= */
+
+.glowing-heart {
+  position: absolute;
+
+  z-index: -1;
+
+  color: rgba(255,42,141,.08);
+
+  font-size: clamp(10rem, 35vw, 24rem);
+
+  line-height: 1;
+
+  user-select: none;
+
+  text-shadow:
+    0 0 40px rgba(255,42,141,.8),
+    0 0 90px rgba(255,42,141,.5),
+    0 0 160px rgba(255,42,141,.25);
+
+  animation:
+    pulseHeart 2.5s ease-in-out infinite,
+    heartRotate 8s ease-in-out infinite;
+}
+
+/* =========================================================
+   NOM DANS LE SPECTACLE
+   ========================================================= */
+
+.dream-name {
+  position: relative;
+
+  margin-bottom: 25px;
+
+  color: white;
+
+  font-family:
+    "Brush Script MT",
+    "Segoe Script",
+    "Dancing Script",
+    cursive;
+
+  font-size: clamp(4rem, 15vw, 8rem);
+
+  line-height: 1.1;
+
+  letter-spacing: 2px;
+
+  text-shadow:
+    0 0 10px white,
+    0 0 25px var(--gold),
+    0 0 50px var(--gold),
+    0 0 90px var(--pink);
+
+  animation:
+    floatName 4s ease-in-out infinite,
+    dreamNameGlow 3s ease-in-out infinite;
+}
+
+/* =========================================================
+   MESSAGE FINAL
+   ========================================================= */
+
+.dream-message {
+  position: relative;
+
+  width: min(700px, 90vw);
+
+  padding: 0 15px;
+
+  color: #fceeff;
+
+  font-size: clamp(1rem, 3vw, 1.5rem);
+
+  font-style: italic;
+
+  line-height: 1.8;
+
+  letter-spacing: .3px;
+
+  text-shadow:
+    0 0 8px rgba(255,255,255,.6),
+    0 0 20px rgba(255,42,141,.7);
+
+  opacity: 0;
+
+  transform: translateY(25px);
+
+  animation:
+    fadeUpMessage 1.5s forwards 1s ease-out;
+}
+
+.dream-message strong {
+  color: white;
+
+  font-size: 1.15em;
+
+  text-shadow:
+    0 0 10px var(--pink),
+    0 0 25px var(--pink);
+}
+
+/* =========================================================
+   BOUTON RETOUR
+   ========================================================= */
+
+.close-spectacle {
+  position: absolute;
+
+  z-index: 1020;
+
+  bottom: 25px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  padding: 11px 25px;
+
+  border: 1px solid rgba(255,255,255,.25);
+
+  border-radius: 30px;
+
+  background: rgba(255,255,255,.08);
+
+  color: white;
+
+  font-size: .9rem;
+
+  backdrop-filter: blur(8px);
+
+  cursor: pointer;
+
+  transition:
+    background .3s ease,
+    transform .3s ease;
+}
+
+.close-spectacle:hover {
+  background: rgba(255,255,255,.2);
+
+  transform:
+    translateX(-50%)
+    translateY(-2px);
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes starsMove {
+
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-25px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardGlow {
+
+  0%, 100% {
+    opacity: .25;
+    transform: scale(.99);
+  }
+
+  50% {
+    opacity: .6;
+    transform: scale(1.01);
+  }
+}
+
+@keyframes titleGlow {
+
+  0%, 100% {
+    text-shadow:
+      0 0 8px rgba(255,215,0,.5),
+      0 0 20px rgba(255,215,0,.2);
+  }
+
+  50% {
+    text-shadow:
+      0 0 12px rgba(255,215,0,.9),
+      0 0 30px rgba(255,215,0,.5);
+  }
+}
+
+@keyframes sparkle {
+
+  0%, 100% {
+    transform: scale(1) rotate(-3deg);
+  }
+
+  50% {
+    transform: scale(1.15) rotate(3deg);
+  }
+}
+
+@keyframes float {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatName {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes nameGlow {
+
+  0%, 100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.15);
+  }
+}
+
+@keyframes messageFloat {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes heartbeat {
+
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.2);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseHeart {
+
+  0%, 100% {
+    transform: scale(1);
+    opacity: .08;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: .18;
+  }
+}
+
+@keyframes heartRotate {
+
+  0%, 100% {
+    rotate: -2deg;
+  }
+
+  50% {
+    rotate: 2deg;
+  }
+}
+
+@keyframes dreamNameGlow {
+
+  0%, 100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.25);
+  }
+}
+
+@keyframes fadeUpMessage {
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   TABLETTES
+   ========================================================= */
+
+@media (min-width: 600px) {
+
+  body {
+    padding: 40px 20px;
+  }
+
+  .card-container {
+    padding: 50px 45px;
+  }
+
+  .side-messages-grid {
+    gap: 25px;
+  }
+
+  .side-message {
+    font-size: 1rem;
+  }
+
+  .letter-box {
+    padding: 40px 45px;
+  }
+}
+
+
+/* =========================================================
+   GRAND ÉCRAN
+   ========================================================= */
+
+@media (min-width: 1000px) {
+
+  body {
+    align-items: center;
+
+    padding: 50px;
+  }
+
+  .card-container {
+    margin: 0 auto;
+  }
+
+  .side-messages-grid {
+    position: relative;
+
+    max-width: 750px;
+
+    margin-bottom: 35px;
+  }
+
+  .side-message {
+    padding: 5px 15px;
+  }
+
+  .main-name {
+    font-size: 7rem;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 599px) {
+
+  body {
+    padding: 15px 10px;
+  }
+
+  .card-container {
+    margin: 10px auto;
+
+    padding: 30px 15px 35px;
+
+    border-radius: 20px;
+  }
+
+  .header-title {
+    letter-spacing: 1.5px;
+  }
+
+  .main-name {
+    margin-bottom: 25px;
+  }
+
+  .side-messages-grid {
+    grid-template-columns: 1fr;
+
+    gap: 8px;
+
+    margin-bottom: 25px;
+  }
+
+  .side-message {
+    font-size: .88rem;
+
+    padding: 3px;
+  }
+
+  .letter-box {
+    padding: 25px 18px;
+
+    border-radius: 16px;
+  }
+
+  .letter-box p {
+    line-height: 1.75;
+
+    margin-bottom: 18px;
+  }
+
+  .heart-divider {
+    margin: 20px 0;
+  }
+
+  .heart-divider::before,
+  .heart-divider::after {
+    width: 35px;
+
+    margin: 0 6px;
+  }
+
+  .cta-button {
+    width: 100%;
+
+    padding: 15px 15px;
+  }
+
+  .dream-center-content {
+    padding:
+      20px
+      20px
+      90px;
+  }
+
+  .dream-name {
+    margin-bottom: 20px;
+  }
+
+  .dream-message {
+    line-height: 1.65;
+  }
+
+  .close-spectacle {
+    bottom: 15px;
+  }
+}
+
+
+/* =========================================================
+   TRÈS PETITS TÉLÉPHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+  .card-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .letter-box {
+    padding: 22px 15px;
+  }
+
+  .letter-box p {
+    font-size: .94rem;
+  }
+
+  .side-message {
+    font-size: .82rem;
+  }
+
+  .cta-button {
+    font-size: .85rem;
+  }
+}
+
+
+/* =========================================================
+   ACCESSIBILITÉ
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+
+    scroll-behavior: auto !important;
+  }
+}

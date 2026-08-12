@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Ericka — Joyeux Anniversaire</title>
+    <link rel="stylesheet" href="anniv.css">
+    <script src="anniv.js" defer></script>
+</head>
+
+<body>
+
+    <!-- INTERFACE 1 : LA CARTE PRINCIPALE -->
+    <div class="card-container" id="mainCard">
+
+        <div class="header-title">
+            Joyeux Anniversaire
+        </div>
+
+        <div class="crown">✨</div>
+
+        <div class="main-name">
+            Ericka
+        </div>
+
+        <div class="side-messages-grid">
+
+            <div class="side-message msg-left-top">
+                Une pensée pour toi
+            </div>
+
+            <div class="side-message msg-right-top">
+                En ce jour spécial
+            </div>
+
+            <div class="side-message msg-left-bottom">
+                Les années passent...
+            </div>
+
+            <div class="side-message msg-right-bottom">
+                Certains souvenirs restent
+            </div>
+
+        </div>
+
+        <div class="letter-box">
+
+            <p>
+                Aujourd'hui est un jour un peu particulier...
+                <br>
+                Parce qu'une personne qui a compté dans ma vie
+                fête une année de plus.
+            </p>
+
+            <p>
+                Alors oui, même si le temps a passé,
+                même si nos chemins ont pris des directions différentes,
+                je ne pouvais pas laisser cette journée passer
+                sans avoir une petite pensée pour toi.
+            </p>
+
+            <div class="heart-divider">♥</div>
+
+            <p>
+                Ericka, je te souhaite sincèrement un très joyeux anniversaire.
+                J'espère que cette nouvelle année de ta vie
+                t'apportera de belles surprises, de la paix,
+                de la réussite et énormément de bonheur.
+            </p>
+
+            <p>
+                En repensant à toutes ces années,
+                je me rends compte qu'il y a des personnes
+                que le temps ne fait pas complètement disparaître
+                de nos souvenirs.
+            </p>
+
+            <div class="heart-divider">♥</div>
+
+            <p>
+                Tu fais partie de ces personnes.
+                <br><br>
+                Je garde de notre histoire beaucoup de souvenirs,
+                certains drôles, certains un peu moins,
+                mais surtout des moments qui ont contribué
+                à faire de moi la personne que je suis aujourd'hui.
+            </p>
+
+            <p>
+                Je ne sais pas ce que la vie nous réserve,
+                et je ne cherche pas à réécrire le passé.
+                Je voulais simplement profiter de ton anniversaire
+                pour te rappeler une chose :
+                <br><br>
+                <strong>
+                    Je pense à toi et j'espère sincèrement
+                    que tu vas bien.
+                </strong>
+            </p>
+
+            <p>
+                Profite pleinement de ta journée,
+                souris beaucoup et continue d'avancer vers
+                tout ce que tu souhaites accomplir.
+            </p>
+
+            <div class="heart-divider">♥</div>
+
+            <p>
+                <strong>
+                    Joyeux anniversaire, Ericka. ❤️
+                </strong>
+                <br><br>
+                Peu importe le temps qui passe,
+                certaines personnes méritent toujours
+                qu'on leur souhaite le meilleur.
+            </p>
+
+        </div>
+
+        <!-- BOUTON INTERACTIF -->
+        <button class="cta-button" id="openGiftBtn">
+            <span>🎁</span>
+            Il reste encore une petite surprise...
+            <span>✨</span>
+        </button>
+
+    </div>
+
+
+    <!-- INTERFACE 2 : LE SPECTACLE MAGIQUE -->
+    <div id="dreamShow">
+
+        <canvas id="effectsCanvas"></canvas>
+
+        <div class="dream-center-content">
+
+            <div class="glowing-heart">
+                ❤
+            </div>
+
+            <div class="dream-name">
+                Ericka
+            </div>
+
+            <div class="dream-message">
+
+                Une année de plus... ✨
+                <br><br>
+
+                J'espère que la vie t'offrira
+                tout ce que ton cœur désire.
+                <br><br>
+
+                Continue de sourire,
+                de rêver et d'avancer.
+                <br><br>
+
+                <strong>
+                    Joyeux anniversaire ❤️
+                </strong>
+
+            </div>
+
+        </div>
+
+        <button class="close-spectacle" onclick="stopDreamShow()">
+            Retour à la carte
+        </button>
+
+    </div>
+
+
+    <!-- MUSIQUE DE FOND -->
+    <audio id="bgMusic" src="musique.mp3" loop></audio>
+
+</body>
+</html>
